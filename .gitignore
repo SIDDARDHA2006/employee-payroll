@@ -1,0 +1,10 @@
+target/
+.idea/
+*.iml
+.vscode/
+.DS_Store
+*.log
+
+# Sensitive database configuration
+src/main/resources/db.properties
+!src/main/resources/db.properties.example
