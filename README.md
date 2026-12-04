@@ -4,6 +4,8 @@ An Object-Oriented Java desktop application built with **Java 21**, **JavaFX 21.
 
 Developed for the External Practical Project in Computer Science and Engineering at SRM University, AP.
 
+> **Educational use only:** Payroll and tax calculations are simplified examples based on stated assumptions, not professional or current tax advice. Do not use this application to calculate or pay real employee wages or taxes.
+
 ---
 
 ## 1. Project Overview
@@ -124,7 +126,6 @@ employee-payroll/
 └── src/
     ├── main/
     │   ├── resources/
-    │   │   ├── db.properties
     │   │   ├── db.properties.example
     │   │   └── styles.css
     │   └── java/
@@ -218,12 +219,11 @@ mysql -u root -p -e "SELECT emp_code, name, emp_type, monthly_salary FROM payrol
 ```
 
 ### Step 4: Configure Database Credentials
-Edit `src/main/resources/db.properties` with your MySQL credentials:
-```properties
-db.url=jdbc:mysql://localhost:3306/payroll_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata
-db.user=root
-db.password=YourActualPassword
+Copy the example configuration, then edit the local copy with your MySQL settings:
+```bash
+cp src/main/resources/db.properties.example src/main/resources/db.properties
 ```
+`db.properties` is ignored by Git. Keep your real credentials in that local file only; never commit or share it.
 
 ### Step 5: Build the Project
 Compile the complete codebase:
@@ -231,8 +231,8 @@ Compile the complete codebase:
 mvn clean compile
 ```
 
-### Step 6: Run the 16 Verification Test Cases
-Execute the console test driver:
+### Step 6: Run the 16 Manual Verification Checks
+These are standalone console checks, not JUnit tests. The command below runs them:
 ```bash
 mvn compile exec:java -Dexec.mainClass="com.payroll.PayrollTest"
 ```
@@ -240,6 +240,7 @@ Or directly using `java`:
 ```bash
 java -cp target/classes com.payroll.PayrollTest
 ```
+The current project has no automatically discovered Maven tests, so `mvn test` reports zero tests.
 
 ### Step 7: Launch the JavaFX Application
 Launch the GUI:
@@ -250,7 +251,7 @@ mvn clean javafx:run
 
 ---
 
-## 7. Verification Test Suite (16 / 16 PASS)
+## 7. Manual Verification Checks (16 / 16 PASS)
 
 | Test ID | Type | Input Scenario | Expected Output | Status |
 | :--- | :--- | :--- | :--- | :---: |
